@@ -20,17 +20,30 @@ const widgetId =
 <div id={widgetId} class:list={["music-player-widget w-full relative transition-all duration-300", className]} style={style} role="region" aria-label={i18n(I18nKey.music)}>
 
     <!-- Top Row: Cover & Info -->
-<div class="flex items-center gap-2 mb-2 px-1">
-    <!-- Circular Cover -->
-    <div class="relative shrink-0 w-14 h-14 group">
-            <div class="w-full h-full rounded-full overflow-hidden shadow-lg border-2 border-white dark:border-neutral-700 relative z-10 bg-(--primary)/10 flex items-center justify-center">
+<div class="music-deck flex items-center gap-2 mb-2 px-1">
+    <!-- Circular Cover / 侧栏黑胶唱片 -->
+    <div class="turntable-record-wrap relative shrink-0 w-14 h-14 group">
+            <div class="turntable-record w-full h-full rounded-full overflow-hidden shadow-lg border-2 border-white dark:border-neutral-700 relative z-10 bg-(--primary)/10 flex items-center justify-center">
             <Icon name="material-symbols:music-note-rounded" class="text-2xl text-(--primary) opacity-40 absolute" aria-hidden="true" />
             <img class="music-cover w-full h-full object-cover animate-spin-slow relative z-10 opacity-0 transition-opacity duration-300" src="" alt={i18n(I18nKey.musicCover)} style="animation-play-state: paused;" />
+            <div class="music-loading absolute inset-0 z-30 flex items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none rounded-full" aria-busy="true" aria-hidden="true">
+                <div class="music-loading-indicator" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            </div>
+            <div class="vinyl-tonearm" aria-hidden="true">
+                <span class="vinyl-tonearm-pivot"></span>
+                <span class="vinyl-tonearm-rod"></span>
+                <span class="vinyl-tonearm-head"></span>
             </div>
     </div>
 
     <!-- Info Section -->
-    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+    <div class="turntable-info flex-1 min-w-0 flex flex-col overflow-hidden">
         <div class="flex items-center justify-between overflow-hidden gap-2">
             <div class="flex-1 min-w-0 overflow-hidden relative">
                 <h3 class="music-title font-bold text-base text-neutral-800 dark:text-neutral-100 leading-tight truncate">
@@ -75,7 +88,7 @@ const widgetId =
 </div>
 
 <!-- Progress Bar (Slim) -->
-<div class="px-1">
+<div class="progress-strip px-1">
     <div class="progress-container relative w-full h-1 bg-neutral-300/60 dark:bg-neutral-500/40 rounded-full cursor-pointer touch-none mb-2 group mt-2" role="slider" aria-label={i18n(I18nKey.musicProgress)} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="progress-bar absolute left-0 top-0 h-full bg-(--primary) rounded-full w-0 transition-[width] duration-100"></div>
         <!-- Hover Thumb -->
@@ -84,7 +97,7 @@ const widgetId =
 </div>
 
 <!-- Controls Row -->
-<div class="flex items-center justify-between px-1 select-none">
+<div class="transport-controls flex items-center justify-between px-1 select-none">
     <!-- Repeat Mode -->
     <button class="btn-repeat text-neutral-300 dark:text-neutral-600 hover:text-(--primary) transition-colors p-2 active:scale-95" title={i18n(I18nKey.musicPlayMode)} aria-label={i18n(I18nKey.musicPlayMode)}>
         <Icon name="material-symbols:repeat-rounded" class="icon-repeat text-xl" aria-hidden="true" />
@@ -136,12 +149,6 @@ const widgetId =
     </div>
 </div>
 
-<!-- Loading Overlay -->
-    <div class="music-loading absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/60 dark:bg-[#1e1e1e]/60 backdrop-blur-[2px] transition-opacity duration-300 opacity-0 pointer-events-none rounded-xl" aria-busy="true" aria-hidden="true">
-    <div class="w-8 h-8 text-(--primary) animate-spin">
-        <Icon name="material-symbols:sync-rounded" class="text-3xl" aria-hidden="true" />
-    </div>
-</div>
 </div>
 
 <style>

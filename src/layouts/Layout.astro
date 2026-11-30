@@ -482,7 +482,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
         "page-width": `${siteConfig.pageWidth ?? PAGE_WIDTH}rem`,
         "navbar-panel-blur": `${navbarPanelBlur}px`,
         "banner-height-home": `${BANNER_HEIGHT_HOME}vh`,
-        "banner-height-non-home": `max(${BANNER_HEIGHT_NON_HOME}vh, ${BANNER_HEIGHT_NON_HOME_MIN}px)`,
+        "banner-height-non-home": `min(${BANNER_HEIGHT_HOME}vh, max(${BANNER_HEIGHT_NON_HOME}vh, ${BANNER_HEIGHT_NON_HOME_MIN}px))`,
         "banner-height": `${BANNER_HEIGHT}vh`,
       }}
     ></style>

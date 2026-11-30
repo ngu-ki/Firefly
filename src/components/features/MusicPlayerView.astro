@@ -156,6 +156,7 @@ const viewConfigStr = JSON.stringify({
         }
 
         function updatePlayStateUI(isPlaying) {
+            ui.widget.classList.toggle('is-playing', isPlaying);
             if (isPlaying) {
                 ui.btnPlay.classList.add('bg-(--primary)', 'text-white', 'hover:brightness-110');
                 ui.btnPlay.classList.remove('bg-(--btn-regular-bg)', 'hover:bg-(--btn-regular-bg-hover)', 'active:bg-(--btn-regular-bg-active)', 'text-(--primary)');
@@ -231,10 +232,12 @@ const viewConfigStr = JSON.stringify({
             ui.artist.title = track.artist;
 
             if (track.pic) {
+                setLoading(true);
                 ui.cover.classList.add('opacity-0');
                 ui.cover.src = track.pic;
                 ui.cover.alt = track.name + ' - ' + track.artist;
             } else {
+                setLoading(false);
                 ui.cover.src = '';
                 ui.cover.classList.add('opacity-0');
                 ui.cover.alt = cfg.i18n.noCover;
@@ -512,9 +515,10 @@ const viewConfigStr = JSON.stringify({
             renderLyricsUI(s.lyrics, s.lyrics.length > 0 ? 'loaded' : 'none');
             if (s.currentLrcIndex >= 0) updateLrcHighlight(s.currentLrcIndex);
 
-            // Cover image: if already set, show it
-            if (s.track && s.track.pic && ui.cover.src && ui.cover.complete && ui.cover.naturalWidth > 0) {
-                ui.cover.classList.remove('opacity-0');
+            // 封面已完成请求：成功时显示，失败时保持隐藏，并结束加载白圈
+            if (s.track && s.track.pic && ui.cover.src && ui.cover.complete) {
+                ui.cover.classList.toggle('opacity-0', ui.cover.naturalWidth === 0);
+                setLoading(false);
             }
             // Update cover animation state to match play state
             ui.cover.style.animationPlayState = s.isPlaying ? 'running' : 'paused';
@@ -702,9 +706,11 @@ const viewConfigStr = JSON.stringify({
         // ── Cover image events ───────────────────────────────────
         ui.cover.addEventListener('load', function () {
             ui.cover.classList.remove('opacity-0');
+            setLoading(false);
         });
         ui.cover.addEventListener('error', function () {
             ui.cover.classList.add('opacity-0');
+            setLoading(false);
         });
 
         // ── Cleanup on DOM removal ───────────────────────────────

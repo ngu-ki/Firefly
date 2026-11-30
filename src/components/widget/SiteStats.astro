@@ -75,22 +75,26 @@ const stats = [
 		icon: "material-symbols:article-outline",
 		label: i18n(I18nKey.siteStatsPostCount),
 		value: posts.length,
+		suffix: "篇",
 	},
 	{
 		icon: "material-symbols:folder-outline",
 		label: i18n(I18nKey.siteStatsCategoryCount),
 		value: categories.length,
+		suffix: "个",
 	},
 	{
 		icon: "material-symbols:label-outline",
 		label: i18n(I18nKey.siteStatsTagCount),
 		value: tags.length,
+		suffix: "个",
 	},
 	{
 		icon: "material-symbols:text-ad-outline-rounded",
 		label: i18n(I18nKey.siteStatsTotalWords),
 		value: totalWords,
 		formatted: true,
+		suffix: "字",
 	},
 	{
 		icon: "material-symbols:calendar-clock-outline",
@@ -112,26 +116,28 @@ const stats = [
 ---
 
 <WidgetLayout name={i18n(I18nKey.siteStats)} showTitle={showTitle} id="site-stats" class={className} style={style}>
-  <div class="flex flex-col gap-2">
+  <div class="site-stats-device flex flex-col gap-2">
     {stats.map((stat) => (
-      <div class="flex items-center justify-between px-3 py-1.5">
+      <div class="stat-counter-row flex items-center justify-between px-3 py-1.5">
         <div class="flex items-center gap-2.5">
-          <div class="text-(--primary) text-xl">
+          <div class="stat-icon text-(--primary) text-xl">
             <Icon name={stat.icon} />
           </div>
-          <span class="text-neutral-700 dark:text-neutral-300 font-medium text-sm">
+          <span class="stat-label text-neutral-700 dark:text-neutral-300 font-medium text-sm">
             {stat.label}
           </span>
         </div>
-        <div class="flex items-center">
-          <span
-            class="text-base font-bold text-neutral-900 dark:text-neutral-100"
-            data-stat-id={stat.id}
-          >
-            {stat.formatted ? formatNumber(stat.value) : stat.value}
-          </span>
+        <div class="stat-readout">
+          <div class="stat-value flex items-center">
+            <span
+              class="stat-number text-base font-bold text-neutral-900 dark:text-neutral-100"
+              data-stat-id={stat.id}
+            >
+              {stat.formatted ? formatNumber(stat.value) : stat.value}
+            </span>
+          </div>
           {stat.suffix && (
-            <span class="ml-1 text-sm text-neutral-500 dark:text-neutral-400">
+            <span class="stat-suffix text-neutral-500 dark:text-neutral-400">
               {stat.suffix}
             </span>
           )}

@@ -39,12 +39,12 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 桌面背景图片（支持单张或多张随机）
 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
 		desktop: [
-			"assets/images/DesktopWallpaper/d0.avif",
+			"assets/images/DesktopWallpaper/pixel-sea-mint.jpg",
 		],
 		// 移动背景图片（支持单张或多张随机）
 		// mobile: "assets/images/MobileWallpaper/m1.avif",
 		mobile: [
-			"assets/images/MobileWallpaper/g2.avif",
+			"assets/images/MobileWallpaper/pixel-sea-mint.jpg",
 		],
 		// 背景视频播放地址
 		// 支持单个视频路径（字符串）或多个视频循环（数组，参考上面壁纸配置）
@@ -55,7 +55,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 横幅壁纸和全屏壁纸共享配置
 	common: {
 		// 壁纸遮罩暗度，让横幅文字显示更清晰，0-1之间，值越大越暗
-		dimOpacity: 0.2,
+		dimOpacity: 0.04,
 		// 多视频播放模式："order" 顺序循环，"random" 随机切换（仅当 playerUrl 为数组时生效）
 		playerMode: "random",
 		// 主页横幅文字
@@ -68,12 +68,12 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			titleSize: "4.5rem",
 			// 主页横幅副标题
 			subtitle: [
-				"I wandered lonely as a cloud / That floats on high o'er vales and hills… —— William Wordsworth",
-				"If winter comes, can spring be far behind? —— Percy Bysshe Shelley",
-				"It was the best of times, it was the worst of times… —— Charles Dickens",
-				"The difference between the almost right word and the right word is really a large matter. —— Mark Twain",
-				"There are far, far better things ahead than any we leave behind. —— C. S. Lewis",
-				"Not all those who wander are lost. —— J. R. R. Tolkien",
+				"我好似一朵孤独的流云，高高地飘游在山谷之上……—— 威廉·华兹华斯",
+				"冬天来了，春天还会远吗？—— 珀西·比希·雪莱",
+				"这是最好的时代，也是最坏的时代……—— 查尔斯·狄更斯",
+				"近乎正确的词与真正正确的词之间，差异其实非常大。—— 马克·吐温",
+				"前方有更美好的事物，远胜我们留在身后的一切。—— C. S. 刘易斯",
+				"并非所有流浪者都迷失了方向。—— J. R. R. 托尔金",
 			],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",
@@ -152,7 +152,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 图片位置
 		// 支持所有CSS object-position值，如: 'top', 'center', 'bottom', 'left top', 'right bottom', '25% 75%', '10px 20px'..
 		// 如果不知道怎么配置百分百之类的配置，推荐直接使用：'center'居中，'top'顶部居中，'bottom' 底部居中，'left'左侧居中，'right'右侧居中
-		position: "0% 20%",
+		position: "50% 50%",
 		// 文章横幅信息："description" 显示描述，"meta" 显示日期、字数和阅读时长
 		postInfo: {
 			mode: "description",

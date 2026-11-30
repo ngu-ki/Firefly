@@ -131,11 +131,15 @@ export default defineConfig({
 				"#floating-toc-wrapper",
 			],
 			smoothScrolling: false,
-			cache: true,
-			preload: {
-				hover: true,
-				visible: true,
-			},
+			// 开发环境禁用 Swup 页面缓存与预加载，避免 CSS 更新后切页恢复旧样式。
+			cache: process.env.NODE_ENV !== "development",
+			preload:
+				process.env.NODE_ENV === "development"
+					? false
+					: {
+							hover: true,
+							visible: true,
+						},
 			accessibility: true,
 			updateHead: true,
 			updateBodyClass: false,

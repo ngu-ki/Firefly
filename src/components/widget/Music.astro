@@ -11,15 +11,14 @@ interface Props {
 	style?: string;
 	widgetConfig?: WidgetComponentConfig;
 }
-const { class: className, style, widgetConfig } = Astro.props;
+const { class: className, style } = Astro.props;
 
 const widgetId = `music-widget-${Math.random().toString(36).substring(2, 9)}`;
 
-const showTitle = widgetConfig?.showTitle !== false;
 ---
 
 {musicPlayerConfig.showInSidebar !== false && (
-	<WidgetLayout id={`${widgetId}-layout`} class={className} style={style} name={i18n(I18nKey.music)} showTitle={showTitle}>
-		<MusicPlayer id={widgetId} />
+	<WidgetLayout id={`${widgetId}-layout`} class={className} style={style} name={i18n(I18nKey.music)} showTitle={false}>
+		<MusicPlayer id={widgetId} class="sidebar-vinyl" />
 	</WidgetLayout>
 )}

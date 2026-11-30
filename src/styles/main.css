@@ -11,6 +11,7 @@
 @import './display-settings.css';
 @import './categories.css';
 @import './layout-base.css';
+@import './acg-theme.css';
 
 @plugin '@tailwindcss/typography';
 

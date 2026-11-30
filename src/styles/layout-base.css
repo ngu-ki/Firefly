@@ -79,9 +79,9 @@
   }
 
   /* --content-top 由 html[data-wallpaper-mode] + body.is-home + 媒体查询解析（解析期生效，无 JS 内联 top） */
-  /* banner（桌面全页 + 移动首页）：内容在横幅下方，重叠 3.5rem */
+  /* banner 作为顶栏下方的独立卡片，其他内容排列在卡片之后 */
   html[data-wallpaper-mode="banner"] .content-panel {
-    --content-top: calc(var(--banner-height-home) - 3.5rem); /* = 65vh - 3.5rem */
+    --content-top: calc(5.5rem + var(--banner-height-home) + 1rem);
   }
   /* banner 移动端非首页：横幅隐藏，内容从导航栏下方开始 */
   @media (max-width: 1023px) {
@@ -100,13 +100,29 @@
     --content-top: 100vh;
   }
 
-  /* banner wrapper：统一顶到顶部、高 65vh（不再用 -30vh/translateY 抵消；短屏高度由 layout-styles 媒体查询覆盖） */
+  /* banner wrapper：扣除主网格左右内边距，与下方卡片外缘对齐 */
   html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
     position: absolute;
-    top: 0;
+    top: 5.5rem;
+    left: 0;
+    right: 0;
+    width: calc(100% - 1rem) !important;
+    max-width: calc(var(--page-width) - 1rem) !important;
+    margin-inline: auto;
     height: var(--banner-height-home);
     transform: none;
     display: block;
+  }
+  @media (min-width: 768px) {
+    html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
+      width: calc(100% - 2rem) !important;
+      max-width: calc(var(--page-width) - 2rem) !important;
+    }
+  }
+  @media (min-width: 1280px) {
+    html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
+      width: calc(92vw - 2rem) !important;
+    }
   }
   @media (max-width: 1023px) {
     html[data-wallpaper-mode="banner"] body:not(.is-home) #wallpaper-wrapper {
@@ -125,7 +141,7 @@
       transform: translateY(calc(var(--banner-height-non-home) - var(--banner-height-home)));
     }
     html[data-wallpaper-mode="banner"] body:not(.is-home) .content-panel {
-      --content-top: calc(var(--banner-height-non-home) - 3.5rem);
+      --content-top: calc(5.5rem + var(--banner-height-non-home) + 1rem);
     }
     /* 非首页标题反向平移：抵消 wrapper 一半的 -20vh，使标题落在缩短后 45vh 横幅的正中 */
     html[data-wallpaper-mode="banner"] body:not(.is-home) #banner-overlay-container .banner-home-text-overlay,

@@ -1,12 +1,9 @@
 ---
-title: 笨蛋、测验、召唤兽
+title: "笨蛋、测验、召唤兽"
 published: 2026-09-16
-pinned: false
 description: "《笨蛋、测验、召唤兽》是Fami通文库发行的轻小说"
-image: ""
 tags: ["日常", "随笔", "轻小说"]
-category: 日常
-comment: true
+category: "日常"
 ---
 
 # 《笨蛋、测验、召唤兽》

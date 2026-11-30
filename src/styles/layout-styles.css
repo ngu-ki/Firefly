@@ -68,10 +68,10 @@ html.is-page-transitioning .banner-home-text-overlay {
 
 /* 移动端横幅优化 - 小屏手机 (320px - 480px) */
 @media (max-width: 480px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
+    /* Banner wrapper 高度统一 39vh，让主内容区自然覆盖约 10% 横幅 */
     #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
+        height: 39vh !important;
+        top: 5.5rem !important;
         transform: none !important;
     }
 
@@ -111,10 +111,10 @@ html.is-page-transitioning .banner-home-text-overlay {
 
 /* 移动端横幅优化 - 大屏手机 (481px - 640px) */
 @media (min-width: 481px) and (max-width: 640px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
+    /* Banner wrapper 高度统一 39vh，让主内容区自然覆盖约 10% 横幅 */
     #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
+        height: 39vh !important;
+        top: 5.5rem !important;
         transform: none !important;
     }
 
@@ -154,10 +154,10 @@ html.is-page-transitioning .banner-home-text-overlay {
 
 /* 移动端横幅优化 - 超大屏手机/小平板 (641px - 767px) */
 @media (min-width: 641px) and (max-width: 767px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
+    /* Banner wrapper 高度统一 39vh，让主内容区自然覆盖约 10% 横幅 */
     #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
+        height: 39vh !important;
+        top: 5.5rem !important;
         transform: none !important;
     }
 
@@ -197,10 +197,10 @@ html.is-page-transitioning .banner-home-text-overlay {
 
 /* 平板设备横幅优化 (768px - 1023px) - Tailwind md 断点 */
 @media (min-width: 768px) and (max-width: 1023px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
+    /* Banner wrapper 高度统一 39vh，让主内容区自然覆盖约 10% 横幅 */
     #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
+        height: 39vh !important;
+        top: 5.5rem !important;
         transform: none !important;
     }
 
@@ -377,8 +377,8 @@ html.is-page-transitioning .banner-home-text-overlay {
 /* 移动端横屏优化 */
 @media (max-width: 1023px) and (orientation: landscape) {
     #wallpaper-wrapper:not(.mobile-hide-banner) {
-        top: 0 !important; /* 横屏模式从顶部开始，避免被导航栏覆盖 */
-        height: 65vh !important;
+        top: 5.5rem !important; /* 横屏模式从顶部开始，避免被导航栏覆盖 */
+        height: 39vh !important;
         transform: none !important; /* 移除桌面端的translateY偏移 */
     }
     
@@ -605,7 +605,7 @@ html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
    top-row 下方导致横幅整体下移、顶部空白 */
 @media (min-width: 641px) {
     html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
-        top: 0 !important;
+        top: 5.5rem !important;
     }
 }
 /* fullscreen / overlay：首帧即显示（尺寸/定位由各自规则处理） */

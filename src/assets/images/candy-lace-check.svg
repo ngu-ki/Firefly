@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <pattern id="mint-gingham" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#eef6df"/>
+      <path d="M0 5h20M0 15h20" stroke="#fff" stroke-width="5" opacity=".58"/>
+      <path d="M5 0v20M15 0v20" stroke="#c9ddb8" stroke-width="5" opacity=".34"/>
+      <path d="M0 5h20M0 15h20" stroke="#c9ddb8" stroke-width="1" opacity=".28"/>
+    </pattern>
+    <pattern id="blue-gingham" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#eaf6fa"/>
+      <path d="M0 5h20M0 15h20" stroke="#fff" stroke-width="5" opacity=".65"/>
+      <path d="M5 0v20M15 0v20" stroke="#b9dce8" stroke-width="5" opacity=".32"/>
+      <path d="M0 5h20M0 15h20" stroke="#a9d6ee" stroke-width="1" opacity=".25"/>
+    </pattern>
+    <pattern id="pink-check" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#fff5f9"/>
+      <path d="M0 0h12v12H0zM12 12h12v12H12z" fill="#f8d5e3" opacity=".72"/>
+      <path d="M12 0h12v12H12zM0 12h12v12H0z" fill="#fff" opacity=".66"/>
+    </pattern>
+    <pattern id="lace" width="12" height="24" patternUnits="userSpaceOnUse">
+      <path d="M1 0C11 6 11 18 1 24" fill="none" stroke="#d9a9ba" stroke-width="1.2" opacity=".56"/>
+      <circle cx="6" cy="12" r="1.4" fill="#fff" opacity=".9"/>
+    </pattern>
+    <g id="flower">
+      <g fill="#f2b5ca" stroke="#e89ab7" stroke-width=".5">
+        <ellipse cy="-4" rx="2.5" ry="4"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(72)"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(144)"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(216)"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(288)"/>
+      </g>
+      <circle r="2.2" fill="#f3cd78"/>
+    </g>
+    <g id="blue-flower">
+      <g fill="#b9dfed" stroke="#91c9dc" stroke-width=".5">
+        <ellipse cy="-4" rx="2.5" ry="4"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(72)"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(144)"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(216)"/>
+        <ellipse cy="-4" rx="2.5" ry="4" transform="rotate(288)"/>
+      </g>
+      <circle r="2.2" fill="#fff0a9"/>
+    </g>
+    <g id="bow" fill="#c3e4ef" stroke="#8fc5d8" stroke-width="1">
+      <path d="M0 0C-9-10-18-9-17-1c1 7 9 8 17 3Z"/>
+      <path d="M0 0C9-10 18-9 17-1c-1 7-9 8-17 3Z"/>
+      <path d="M-2 3-9 15-1 12 2 4M2 3l9 12-8-3-2-8"/>
+      <circle cy="2" r="3.2" fill="#e4f5fa"/>
+      <path d="M-11-3-4 1M11-3 4 1" fill="none" opacity=".7"/>
+    </g>
+    <g id="sparkle" fill="#efc976">
+      <path d="m0-5 1.4 3.6L5 0 1.4 1.4 0 5-1.4 1.4-5 0-1.4-1.4Z"/>
+    </g>
+  </defs>
+
+  <rect width="240" height="240" fill="#fffdf8"/>
+  <rect width="40" height="240" fill="url(#mint-gingham)"/>
+  <rect x="40" width="40" height="240" fill="#fff8fb"/>
+  <rect x="80" width="40" height="240" fill="url(#blue-gingham)"/>
+  <rect x="120" width="40" height="240" fill="url(#pink-check)"/>
+  <rect x="160" width="40" height="240" fill="#fff9df"/>
+  <rect x="200" width="40" height="240" fill="#edf7f1"/>
+
+  <g opacity=".9">
+    <rect x="35" width="12" height="240" fill="url(#lace)"/>
+    <rect x="75" width="12" height="240" fill="url(#lace)"/>
+    <rect x="115" width="12" height="240" fill="url(#lace)"/>
+    <rect x="155" width="12" height="240" fill="url(#lace)"/>
+    <rect x="195" width="12" height="240" fill="url(#lace)"/>
+  </g>
+
+  <g opacity=".86">
+    <use href="#flower" x="59" y="28"/>
+    <use href="#flower" x="59" y="108"/>
+    <use href="#flower" x="59" y="188"/>
+    <use href="#blue-flower" x="180" y="36"/>
+    <use href="#blue-flower" x="180" y="116"/>
+    <use href="#blue-flower" x="180" y="196"/>
+    <use href="#bow" x="140" y="38"/>
+    <use href="#bow" x="140" y="126"/>
+    <use href="#bow" x="140" y="214"/>
+    <use href="#bow" x="220" y="72"/>
+    <use href="#bow" x="220" y="192"/>
+    <use href="#sparkle" x="20" y="35"/>
+    <use href="#sparkle" x="20" y="155"/>
+    <use href="#sparkle" x="100" y="80"/>
+    <use href="#sparkle" x="100" y="200"/>
+    <use href="#sparkle" x="180" y="76"/>
+    <use href="#sparkle" x="180" y="156"/>
+  </g>
+
+  <g fill="#e7a9bf" opacity=".55">
+    <circle cx="50" cy="68" r="1.3"/><circle cx="69" cy="68" r="1.3"/>
+    <circle cx="50" cy="148" r="1.3"/><circle cx="69" cy="148" r="1.3"/>
+    <circle cx="50" cy="228" r="1.3"/><circle cx="69" cy="228" r="1.3"/>
+  </g>
+</svg>
